@@ -19,6 +19,7 @@ public class FirmaFuncionarioDtoMapper {
         firmaFuncionarioDto.setDv(firmaExpiracion.getDv());
         firmaFuncionarioDto.setEstadoFirma(getEstadoFirma(firmaExpiracion));
         firmaFuncionarioDto.setDiasRestantes(getDiasRestantes(firmaExpiracion));
+        firmaFuncionarioDto.setFechaExpiracion(firmaExpiracion.getFechaExpiracion());
         return firmaFuncionarioDto;
     }
 
