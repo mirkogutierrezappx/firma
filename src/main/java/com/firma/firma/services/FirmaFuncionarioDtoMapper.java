@@ -7,6 +7,7 @@ import org.springframework.stereotype.Component;
 import com.firma.firma.dto.FirmaFuncionarioDto;
 import com.firma.firma.dto.FirmaFuncionarioDto.EstadoFirma;
 import com.firma.firma.entities.FirmasExpiracion;
+import com.firma.firma.utils.FechaUtils;
 
 @Component
 public class FirmaFuncionarioDtoMapper {
@@ -28,7 +29,7 @@ public class FirmaFuncionarioDtoMapper {
     }
 
     private EstadoFirma getEstadoFirma(FirmasExpiracion firmasExpiracion) {
-        return firmasExpiracion.getFechaExpiracion().isBefore(firmasExpiracion.getFechaCreacion()) ? EstadoFirma.VENCIDA
+        return firmasExpiracion.getFechaExpiracion().isBefore(FechaUtils.getFechaActual()) ? EstadoFirma.VENCIDA
                 : EstadoFirma.VIGENTE;
     }
 
